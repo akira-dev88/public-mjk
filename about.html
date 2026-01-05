@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Progressive Vision Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap">
+    <style>
+        :root {
+            --primary-red: #d62828;
+            --primary-blue: #003049;
+            --accent-gold: #f77f00;
+            --neutral-white: #ffffff;
+            --neutral-black: #1a1a1a;
+            --neutral-gray: #e5e5e5;
+            --success-green: #2e8b57;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--neutral-black);
+            background-color: #f8fafc;
+        }
+        
+        h1, h2, h3, h4, h5, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(214, 40, 40, 0.95) 0%, rgba(0, 48, 73, 0.92) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: white;
+            border: 4px solid var(--primary-red);
+            box-shadow: 0 0 0 4px white;
+            z-index: 2;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 29px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background-color: #e5e7eb;
+            z-index: 1;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), #00243a);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 48, 73, 0.3);
+        }
+        
+        .value-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 6px solid var(--primary-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .structure-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border-top: 4px solid var(--primary-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .structure-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 16px;
+            animation: modalFadeIn 0.4s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-red);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b51f1f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #00243a;
+            transform: translateY(-2px);
+        }
+        
+        .nav-active {
+            color: var(--primary-red) !important;
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg border-b border-gray-200">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center justify-center w-14 h-14 bg-gradient-to-br from-red-600 to-blue-800 rounded-xl shadow-lg">
+                        <i class="fas fa-landmark-monument text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 font-heading">Progressive Vision</h1>
+                        <p class="text-sm text-gray-600 font-medium">Building a Better Tomorrow</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="index.html" class="px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition">Home</a>
+                    <a href="about.html" class="nav-link px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition nav-active">About</a>
+                    <a href="manifesto.html" class="px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition">Manifesto</a>
+                    <a href="candidates.html" class="px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition">Candidates</a>
+                    <a href="news.html" class="px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition">News</a>
+                    <a href="get-involved.html" class="px-5 py-3 font-medium text-gray-800 hover:text-red-600 transition">Get Involved</a>
+                    <a href="donate.html" class="ml-4 btn-primary">
+                        <i class="fas fa-heart mr-2"></i> Donate
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuToggle" class="lg:hidden text-gray-800 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 border-t border-gray-200 pt-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="py-3 font-medium text-gray-800 hover:text-red-600">Home</a>
+                    <a href="about.html" class="py-3 font-medium text-gray-800 hover:text-red-600 nav-active">About</a>
+                    <a href="manifesto.html" class="py-3 font-medium text-gray-800 hover:text-red-600">Manifesto</a>
+                    <a href="candidates.html" class="py-3 font-medium text-gray-800 hover:text-red-600">Candidates</a>
+                    <a href="news.html" class="py-3 font-medium text-gray-800 hover:text-red-600">News</a>
+                    <a href="get-involved.html" class="py-3 font-medium text-gray-800 hover:text-red-600">Get Involved</a>
+                    <a href="donate.html" class="btn-primary text-center mt-2">
+                        <i class="fas fa-heart mr-2"></i> Donate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="hero-gradient text-white py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center px-5 py-2 bg-white text-red-600 rounded-full mb-8 font-bold shadow-lg">
+                    <i class="fas fa-info-circle mr-2"></i> ABOUT THE PARTY
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Our Story, Vision & Mission
+                </h1>
+                <p class="text-xl opacity-95 max-w-3xl mx-auto mb-10">
+                    Founded on principles of justice, equality, and progress, we're building a movement that puts people first and creates opportunities for all.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#history" class="btn-primary flex items-center">
+                        <i class="fas fa-history mr-3"></i> Our History
+                    </a>
+                    <a href="#values" class="btn-secondary flex items-center">
+                        <i class="fas fa-star mr-3"></i> Our Values
+                    </a>
+                    <button id="watchIntroVideo" class="px-8 py-3 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition flex items-center">
+                        <i class="fas fa-play-circle mr-3"></i> Watch Introduction
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Stats -->
+    <section class="py-16 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="stat-card">
+                    <div class="text-5xl font-bold mb-3">2006</div>
+                    <div class="text-xl font-medium">Year Founded</div>
+                    <div class="mt-4">
+                        <i class="fas fa-flag text-3xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="text-5xl font-bold mb-3">285+</div>
+                    <div class="text-xl font-medium">Candidates Nationwide</div>
+                    <div class="mt-4">
+                        <i class="fas fa-user-tie text-3xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="text-5xl font-bold mb-3">2.8M+</div>
+                    <div class="text-xl font-medium">Registered Members</div>
+                    <div class="mt-4">
+                        <i class="fas fa-users text-3xl opacity-80"></i>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="text-5xl font-bold mb-3">165</div>
+                    <div class="text-xl font-medium">Local Chapters</div>
+                    <div class="mt-4">
+                        <i class="fas fa-map-marked-alt text-3xl opacity-80"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold text-gray-900 inline-block">Our Story</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto mt-6">
+                    From humble beginnings to a national movement, discover the journey that shaped our party and our commitment to creating lasting change.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <div class="bg-gradient-to-br from-red-50 to-pink-50 p-10 rounded-3xl mb-10">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-red-600 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-bullseye text-3xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Our Vision</h3>
+                                <p class="text-gray-700">Building a nation where everyone thrives</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg">
+                            We envision a future where every citizen has access to quality education, healthcare, economic opportunity, and a healthy environment—regardless of their background or circumstances. A society built on justice, equality, and sustainability for generations to come.
+                        </p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-10 rounded-3xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-rocket text-3xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-900">Our Mission</h3>
+                                <p class="text-gray-700">Transforming governance through progressive action</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg">
+                            To implement policies that reduce inequality, protect civil liberties, promote sustainable development, and ensure transparent, accountable governance. We're committed to dismantling systemic barriers and creating institutions that truly serve the people.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="mb-12">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-8">Foundation & Growth</h3>
+                        <p class="text-gray-700 text-lg mb-8">
+                            The Progressive Vision Party was founded in 2006 by a diverse coalition of activists, academics, community leaders, and everyday citizens who believed that politics could—and should—be better. What began as a grassroots movement in local communities has grown into a national force for change.
+                        </p>
+                        <p class="text-gray-700 text-lg">
+                            Through years of dedicated organizing, principled policymaking, and genuine connection with communities across the nation, we've earned the trust of millions who share our vision for a more just and equitable society.
+                        </p>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-10 rounded-3xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-trophy text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Our Achievements</h3>
+                                <p class="text-gray-300">Key milestones in our journey</p>
+                            </div>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-400 text-xl mr-4 mt-1"></i>
+                                <span>Passed landmark healthcare expansion legislation in 2018</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-400 text-xl mr-4 mt-1"></i>
+                                <span>Secured $50B in green infrastructure investment</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-400 text-xl mr-4 mt-1"></i>
+                                <span>Implemented comprehensive anti-corruption reforms</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-400 text-xl mr-4 mt-1"></i>
+                                <span>Increased minimum wage in 28 states</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Party History Timeline -->
+    <section id="history" class="py-24 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold text-gray-900 inline-block">Our Journey Through Time</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto mt-6">
+                    Explore the key moments that defined our party and shaped our commitment to progressive change.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline Items -->
+                    <div class="space-y-8">
+                        <div class="timeline-item">
+                            <div class="flex items-start mb-4">
+                                <div class="w-16 h-16 flex items-center justify-center bg-red-600 text-white rounded-2xl mr-6">
+                                    <span class="font-bold text-xl">2006</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">Foundation of the Party</h3>
+                                    <p class="text-gray-600">March 15, 2006</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                                <p class="text-gray-700 mb-6">
+                                    A coalition of progressive activists, academics, and community leaders came together to form the Progressive Vision Party. The founding convention in the capital drew over 5,000 attendees from across the country.
+                                </p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium">Founding</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">Movement</span>
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Grassroots</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="flex items-start mb-4">
+                                <div class="w-16 h-16 flex items-center justify-center bg-blue-600 text-white rounded-2xl mr-6">
+                                    <span class="font-bold text-xl">2010</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">First Major Electoral Success</h3>
+                                    <p class="text-gray-600">November 2, 2010</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                                <p class="text-gray-700 mb-6">
+                                    Won 28 seats in parliamentary elections, establishing ourselves as a serious political force. This breakthrough election validated our grassroots organizing strategy and brought progressive issues to the national stage.
+                                </p>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-vote-yea text-red-600 mr-3"></i>
+                                    <span class="font-medium">+28 parliamentary seats secured</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="flex items-start mb-4">
+                                <div class="w-16 h-16 flex items-center justify-center bg-green-600 text-white rounded-2xl mr-6">
+                                    <span class="font-bold text-xl">2015</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">Coalition Government Participation</h3>
+                                    <p class="text-gray-600">January 20, 2015</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                                <p class="text-gray-700 mb-6">
+                                    Became part of the coalition government, implementing key social reforms including healthcare expansion, education funding increases, and environmental protection measures. Our ministers successfully passed 15 major pieces of progressive legislation.
+                                </p>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-gray-50 p-4 rounded-xl">
+                                        <div class="text-2xl font-bold text-green-600 mb-1">15</div>
+                                        <div class="text-gray-700 font-medium">Major Reforms Passed</div>
+                                    </div>
+                                    <div class="bg-gray-50 p-4 rounded-xl">
+                                        <div class="text-2xl font-bold text-blue-600 mb-1">3</div>
+                                        <div class="text-gray-700 font-medium">Cabinet Positions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="flex items-start mb-4">
+                                <div class="w-16 h-16 flex items-center justify-center bg-purple-600 text-white rounded-2xl mr-6">
+                                    <span class="font-bold text-xl">2020</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">National Expansion & Growth</h3>
+                                    <p class="text-gray-600">December 31, 2020</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                                <p class="text-gray-700 mb-6">
+                                    Expanded presence to all states, becoming the second largest party nationally with over 2 million registered members. Established 165 local chapters and launched specialized wings for youth, women, and professionals.
+                                </p>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-expand-arrows-alt text-purple-600 mr-3"></i>
+                                    <span class="font-medium">Presence in all 50 states achieved</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="flex items-start mb-4">
+                                <div class="w-16 h-16 flex items-center justify-center bg-amber-600 text-white rounded-2xl mr-6">
+                                    <span class="font-bold text-xl">2024</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-900">2024 Election Campaign</h3>
+                                    <p class="text-gray-600">Present Day</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
+                                <p class="text-gray-700 mb-6">
+                                    Fielding 285+ candidates in the general elections with our most comprehensive policy platform yet. Focused on economic justice, climate action, healthcare for all, and democratic reforms. Leading in youth and independent voter polls.
+                                </p>
+                                <div class="flex flex-wrap gap-4">
+                                    <button class="btn-primary">
+                                        <i class="fas fa-file-alt mr-2"></i> 2024 Manifesto
+                                    </button>
+                                    <button class="px-6 py-3 border-2 border-blue-600 text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition">
+                                        <i class="fas fa-users mr-2"></i> Meet Candidates
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section id="values" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold text-gray-900 inline-block">Our Core Values</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto mt-6">
+                    The principles that guide every decision, policy, and action we take as a party.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-red-100 rounded-2xl mb-6">
+                        <i class="fas fa-balance-scale text-3xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Justice & Equality</h3>
+                    <p class="text-gray-700 mb-6">
+                        We believe every person deserves equal rights, opportunities, and dignity regardless of background, identity, or circumstance.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Equal pay for equal work</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Criminal justice reform</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Anti-discrimination protections</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-2xl mb-6">
+                        <i class="fas fa-shield-alt text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Integrity & Transparency</h3>
+                    <p class="text-gray-700 mb-6">
+                        We are committed to honest governance, open processes, and accountability to the people we serve.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Public financial disclosures</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Anti-corruption measures</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Open government data</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-green-100 rounded-2xl mb-6">
+                        <i class="fas fa-handshake text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Solidarity & Community</h3>
+                    <p class="text-gray-700 mb-6">
+                        We believe in standing together, supporting one another, and building communities where everyone can thrive.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Strong social safety nets</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Community-led development</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Worker protections</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-purple-100 rounded-2xl mb-6">
+                        <i class="fas fa-globe-americas text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Sustainability</h3>
+                    <p class="text-gray-700 mb-6">
+                        We are committed to protecting our planet and building a sustainable future for generations to come.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Climate action now</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Renewable energy transition</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Conservation efforts</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-amber-100 rounded-2xl mb-6">
+                        <i class="fas fa-lightbulb text-3xl text-amber-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Innovation & Progress</h3>
+                    <p class="text-gray-700 mb-6">
+                        We embrace evidence-based solutions, technological advancement, and forward-thinking policies.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Science-based policymaking</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Digital infrastructure</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Research & development</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="value-card card-hover">
+                    <div class="flex items-center justify-center w-16 h-16 bg-pink-100 rounded-2xl mb-6">
+                        <i class="fas fa-heart text-3xl text-pink-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Compassion & Care</h3>
+                    <p class="text-gray-700 mb-6">
+                        We believe in a society that cares for its most vulnerable and ensures dignity for all.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Universal healthcare</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Affordable housing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-600 mr-3"></i>
+                            <span class="text-gray-600">Mental health support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Values in Action -->
+            <div class="bg-gradient-to-r from-gray-50 to-blue-50 p-10 rounded-3xl border border-gray-200">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-8 md:mb-0">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-6">Values in Action</h3>
+                        <p class="text-gray-700 text-lg mb-8">
+                            Our values aren't just words—they're the foundation of our policies and the measure of our success. From healthcare reform to climate action, every initiative reflects our commitment to these principles.
+                        </p>
+                        <button class="btn-primary">
+                            <i class="fas fa-book-open mr-2"></i> See Our Policies
+                        </button>
+                    </div>
+                    <div class="md:w-1/3 text-center">
+                        <div class="inline-block p-8 bg-white rounded-2xl shadow-lg">
+                            <i class="fas fa-hands-helping text-6xl text-red-600 mb-6"></i>
+                            <div class="font-bold text-2xl text-gray-900">Living Our Values</div>
+                            <div class="text-gray-600 mt-2">Every Day, Every Policy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizational Structure -->
+    <section class="py-24 bg-gradient-to-b from-white to-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold text-gray-900 inline-block">Organizational Structure</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto mt-6">
+                    A democratic, transparent structure that empowers members and ensures accountability at every level.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-8">How We're Organized</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="structure-card card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-users-cog text-xl text-red-600"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900">National Executive Committee</h4>
+                            </div>
+                            <p class="text-gray-700">
+                                Elected by party members every two years, the NEC sets national strategy, approves the manifesto, and oversees party operations. Composed of 25 members representing all regions and demographics.
+                            </p>
+                        </div>
+
+                        <div class="structure-card card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marked-alt text-xl text-blue-600"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900">State & Regional Committees</h4>
+                            </div>
+                            <p class="text-gray-700">
+                                Responsible for implementing national strategy at the state level, organizing local campaigns, and selecting state-level candidates. Each committee includes elected representatives from every district.
+                            </p>
+                        </div>
+
+                        <div class="structure-card card-hover">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-building text-xl text-green-600"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900">Local Branches</h4>
+                            </div>
+                            <p class="text-gray-700">
+                                The foundation of our organization. 165 local branches conduct community outreach, organize events, and serve as the direct connection between the party and citizens. Any member can join their local branch.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-8">Specialized Wings</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-2xl border border-blue-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-graduation-cap text-xl text-white"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900">Youth & Student Wing</h4>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                For members under 30. Focuses on education policy, youth employment, climate action, and engaging young voters. Over 500,000 members nationwide.
+                            </p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-pink-50 to-rose-50 p-6 rounded-2xl border border-pink-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-pink-600 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-female text-xl text-white"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900">Women's Wing</h4>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Advocates for gender equality, reproductive rights, and women's leadership. Provides training and support for women candidates at all levels.
+                            </p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-amber-600 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-briefcase text-xl text-white"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900">Professional Wing</h4>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Networks for professionals across sectors to contribute expertise to policy development. Includes specialized groups for healthcare, education, tech, and more.
+                            </p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border border-green-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-600 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-handshake text-xl text-white"></i>
+                                </div>
+                                <h4 class="font-bold text-gray-900">Labor & Union Wing</h4>
+                            </div>
+                            <p class="text-gray-700 text-sm">
+                                Represents workers' interests, advocates for labor rights, fair wages, and workplace safety. Partners with unions across industries.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Democratic Process -->
+                    <div class="mt-10 bg-gradient-to-r from-gray-900 to-gray-800 text-white p-8 rounded-3xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-14 h-14 bg-gradient-to-br from-red-600 to-red-800 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-vote-yea text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-2xl font-bold">Democratic By Design</h4>
+                                <p class="text-gray-300">Every leader elected by members</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6">
+                            From local branch chairs to the party president, every leadership position is elected by party members through transparent, competitive elections held regularly.
+                        </p>
+                        <button class="px-6 py-3 bg-white text-gray-900 font-bold rounded-xl hover:bg-gray-100 transition">
+                            <i class="fas fa-user-plus mr-2"></i> Join & Vote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Party Constitution & Charter -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-4xl font-bold text-gray-900 inline-block">Party Constitution & Charter</h2>
+                <p class="text-gray-600 text-xl max-w-3xl mx-auto mt-6">
+                    The foundational documents that outline our principles, structure, and commitment to democratic processes.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-gradient-to-br from-red-50 to-pink-50 p-8 rounded-3xl">
+                        <div class="flex items-center justify-center w-20 h-20 bg-red-600 rounded-2xl mb-6 mx-auto">
+                            <i class="fas fa-file-contract text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-gray-900 mb-4">Party Constitution</h3>
+                        <p class="text-gray-700 text-center mb-6">
+                            The supreme governing document outlining our foundational principles, organizational structure, and decision-making processes.
+                        </p>
+                        <div class="text-center">
+                            <button class="btn-primary">
+                                <i class="fas fa-download mr-2"></i> Download Constitution
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-50 to-cyan-50 p-8 rounded-3xl">
+                        <div class="flex items-center justify-center w-20 h-20 bg-blue-600 rounded-2xl mb-6 mx-auto">
+                            <i class="fas fa-scroll text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-gray-900 mb-4">Code of Conduct</h3>
+                        <p class="text-gray-700 text-center mb-6">
+                            Standards of behavior for all members, candidates, and elected officials, including ethical guidelines and disciplinary procedures.
+                        </p>
+                        <div class="text-center">
+                            <button class="btn-secondary">
+                                <i class="fas fa-eye mr-2"></i> View Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Constitutional Principles -->
+                <div class="bg-gradient-to-r from-gray-50 to-white p-10 rounded-3xl border border-gray-200">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-8 text-center">Key Constitutional Principles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Democratic Centralism</h4>
+                                <p class="text-gray-700 text-sm">Free debate, united action. All members have a voice in decision-making.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Term Limits</h4>
+                                <p class="text-gray-700 text-sm">All leadership positions limited to three consecutive terms to ensure renewal.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Gender Parity</h4>
+                                <p class="text-gray-700 text-sm">Minimum 50% representation for all genders in all elected bodies.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Youth Representation</h4>
+                                <p class="text-gray-700 text-sm">Reserved seats for members under 30 in all decision-making bodies.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Financial Transparency</h4>
+                                <p class="text-gray-700 text-sm">All donations and expenditures publicly disclosed quarterly.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 mb-2">Recall Mechanism</h4>
+                                <p class="text-gray-700 text-sm">Members can initiate recall votes for underperforming elected officials.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 bg-gradient-to-r from-red-700 to-red-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center px-5 py-2 bg-white text-red-600 rounded-full mb-8 font-bold shadow-lg">
+                    <i class="fas fa-handshake mr-2"></i> JOIN THE MOVEMENT
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+                    Be Part of Our Story
+                </h2>
+                <p class="text-xl opacity-95 max-w-3xl mx-auto mb-12">
+                    From grassroots activism to national leadership, there's a place for everyone in our movement for change. Join us in building a better tomorrow.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button class="btn-primary bg-white text-red-700 hover:bg-gray-100 px-10 py-4 text-lg">
+                        <i class="fas fa-user-plus mr-3"></i> Become a Member
+                    </button>
+                    <button class="px-10 py-4 border-2 border-white text-white font-bold rounded-lg hover:bg-white hover:text-gray-900 transition text-lg">
+                        <i class="fas fa-download mr-3"></i> Download Brochure
+                    </button>
+                    <button id="contactOrganizer" class="px-10 py-4 bg-transparent border-2 border-white text-white font-bold rounded-lg hover:bg-white/10 transition text-lg">
+                        <i class="fas fa-envelope mr-3"></i> Contact Organizer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-16 pb-8 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="bg-gradient-to-br from-red-600 to-blue-800 p-2 rounded-lg">
+                            <i class="fas fa-landmark-monument text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold">Progressive Vision</h2>
+                            <p class="text-sm text-gray-400">Building a Better Tomorrow</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        A progressive political party committed to social justice, economic opportunity, and environmental sustainability.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">About</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#history" class="text-gray-400 hover:text-white">Our History</a></li>
+                        <li><a href="#values" class="text-gray-400 hover:text-white">Core Values</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Leadership</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Organizational Structure</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Party Constitution</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="manifesto.html" class="text-gray-400 hover:text-white">Manifesto</a></li>
+                        <li><a href="candidates.html" class="text-gray-400 hover:text-white">Candidates</a></li>
+                        <li><a href="news.html" class="text-gray-400 hover:text-white">News & Media</a></li>
+                        <li><a href="get-involved.html" class="text-gray-400 hover:text-white">Get Involved</a></li>
+                        <li><a href="donate.html" class="text-gray-400 hover:text-white">Donate</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Contact</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-red-400"></i>
+                            <span class="text-gray-400">123 Democracy Ave, Capital City</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-green-400"></i>
+                            <span class="text-gray-400">info@progressivevision.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Progressive Vision Party. All rights reserved.</p>
+                <p class="mt-2 text-sm">Political advertisement paid for by Progressive Vision Party.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-3xl font-bold text-gray-900">Party Introduction Video</h3>
+                    <button id="closeVideoModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <div class="bg-gray-900 h-96 rounded-2xl flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <i class="fas fa-play-circle text-8xl mb-6"></i>
+                        <p class="text-2xl font-bold">Party Introduction</p>
+                        <p class="text-gray-400 mt-4">In a real implementation, this would play our introduction video</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-3xl font-bold text-gray-900">Contact Party Organizer</h3>
+                    <button id="closeContactModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <form id="contactForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-3">First Name</label>
+                            <input type="text" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-3">Last Name</label>
+                            <input type="text" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-3">Email Address</label>
+                        <input type="email" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-3">Phone Number</label>
+                        <input type="tel" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-3">Message</label>
+                        <textarea rows="4" class="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:border-red-500" placeholder="Tell us why you're interested in joining..."></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-5 h-5 text-red-600 rounded focus:ring-red-500" required>
+                            <span class="ml-3 text-gray-700">I agree to receive updates about party activities</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary py-4 text-lg">
+                        <i class="fas fa-paper-plane mr-3"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Video Modal
+        const videoModal = document.getElementById('videoModal');
+        const watchIntroVideo = document.getElementById('watchIntroVideo');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        
+        watchIntroVideo.addEventListener('click', () => {
+            videoModal.style.display = 'block';
+        });
+        
+        closeVideoModal.addEventListener('click', () => {
+            videoModal.style.display = 'none';
+        });
+        
+        // Contact Modal
+        const contactModal = document.getElementById('contactModal');
+        const contactOrganizer = document.getElementById('contactOrganizer');
+        const closeContactModal = document.getElementById('closeContactModal');
+        
+        contactOrganizer.addEventListener('click', () => {
+            contactModal.style.display = 'block';
+        });
+        
+        closeContactModal.addEventListener('click', () => {
+            contactModal.style.display = 'none';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === videoModal || e.target === contactModal) {
+                videoModal.style.display = 'none';
+                contactModal.style.display = 'none';
+            }
+        });
+        
+        // Contact Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your interest! A party organizer will contact you soon.');
+            contactModal.style.display = 'none';
+            contactForm.reset();
+        });
+        
+        // Download Constitution
+        document.querySelectorAll('button:has(.fa-download)').forEach(btn => {
+            if (btn.textContent.includes('Constitution')) {
+                btn.addEventListener('click', () => {
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Downloading...';
+                    setTimeout(() => {
+                        alert('Party Constitution downloaded successfully!');
+                        btn.innerHTML = '<i class="fas fa-download mr-2"></i> Download Constitution';
+                    }, 1500);
+                });
+            }
+        });
+        
+        // Card hover effects
+        const cards = document.querySelectorAll('.card-hover');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px)';
+                card.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.08)';
+            });
+        });
+        
+        // Animate timeline items on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(30px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(item);
+        });
+        
+        // Initialize
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.href.includes('about.html')) {
+                link.classList.add('nav-active');
+            }
+        });
+    </script>
+</body>
+</html>

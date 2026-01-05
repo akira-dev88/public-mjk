@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Manifesto | Progressive Vision Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --secondary: #1e3a8a;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+        }
+        
+        .heading-font {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        .manifesto-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231e3a8a' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .policy-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid transparent;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .policy-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 20px 40px -12px rgba(30, 58, 138, 0.2);
+        }
+        
+        .policy-card.economy { border-left-color: #dc2626; }
+        .policy-card.healthcare { border-left-color: #059669; }
+        .policy-card.education { border-left-color: #7c3aed; }
+        .policy-card.environment { border-left-color: #0d9488; }
+        .policy-card.justice { border-left-color: #4f46e5; }
+        .policy-card.governance { border-left-color: #9333ea; }
+        .policy-card.social { border-left-color: #f59e0b; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .badge-economy { background-color: #fee2e2; color: #991b1b; }
+        .badge-healthcare { background-color: #d1fae5; color: #065f46; }
+        .badge-education { background-color: #f3e8ff; color: #6b21a8; }
+        .badge-environment { background-color: #ccfbf1; color: #0f766e; }
+        
+        .nav-active {
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .manifesto-hero {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(220, 38, 38, 0.9) 100%);
+        }
+        
+        .tab-button {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tab-button.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+        
+        .tab-button:not(.active):hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        
+        .policy-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .policy-icon.economy { background: linear-gradient(135deg, #fee2e2, #fecaca); }
+        .policy-icon.healthcare { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+        .policy-icon.education { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
+        .policy-icon.environment { background: linear-gradient(135deg, #ccfbf1, #99f6e4); }
+        
+        .download-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-left: 6px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active {
+            background: #f8fafc;
+            border-radius: 0.75rem;
+            border-color: transparent;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.6s ease;
+        }
+        
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 40;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-action:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-landmark text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <div class="heading-font text-2xl text-gray-900">Progressive Vision</div>
+                        <div class="text-xs text-gray-600 font-medium">Building a Better Tomorrow</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="font-medium hover:text-red-600 transition">Home</a>
+                    <a href="about.html" class="font-medium hover:text-red-600 transition">About</a>
+                    <a href="manifesto.html" class="font-medium nav-active">Manifesto</a>
+                    <a href="candidates.html" class="font-medium hover:text-red-600 transition">Candidates</a>
+                    <a href="news.html" class="font-medium hover:text-red-600 transition">News</a>
+                    <a href="get-involved.html" class="px-6 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition">
+                        Join Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuToggle" class="lg:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="font-medium hover:text-red-600">Home</a>
+                    <a href="about.html" class="font-medium hover:text-red-600">About</a>
+                    <a href="manifesto.html" class="font-medium text-red-600">Manifesto</a>
+                    <a href="candidates.html" class="font-medium hover:text-red-600">Candidates</a>
+                    <a href="news.html" class="font-medium hover:text-red-600">News</a>
+                    <a href="get-involved.html" class="px-4 py-2 bg-red-600 text-white font-semibold rounded-lg text-center">
+                        Join Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="manifesto-hero text-white">
+        <div class="container mx-auto px-4 py-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                    <div class="lg:w-2/3">
+                        <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-file-alt mr-2"></i> 2024 ELECTION MANIFESTO
+                        </div>
+                        <h1 class="heading-font text-5xl md:text-6xl mb-6 leading-tight">
+                            A New Deal for <span class="text-yellow-300">All Citizens</span>
+                        </h1>
+                        <p class="text-xl opacity-95 mb-10 max-w-3xl">
+                            Our comprehensive plan to build a fairer, greener, and more prosperous nation where every person has the opportunity to thrive and succeed.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button id="downloadManifesto" class="px-8 py-3 bg-white text-red-700 font-semibold rounded-lg hover:bg-gray-100 transition">
+                                <i class="fas fa-download mr-2"></i> Download Full Manifesto
+                            </button>
+                            <button id="watchManifestoVideo" class="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition">
+                                <i class="fas fa-play-circle mr-2"></i> Watch Overview
+                            </button>
+                            <button id="shareManifesto" class="px-8 py-3 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition">
+                                <i class="fas fa-share-alt mr-2"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/3">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-book-open text-6xl mb-4 opacity-80"></i>
+                                <div class="text-2xl font-bold">120 Pages</div>
+                                <div class="text-white/80">Comprehensive Policy Plan</div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span>Available in 5 languages</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span>Audio version available</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span>Accessible formats</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-300 mr-3"></i>
+                                    <span>Executive summary</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Progress Tracker -->
+    <section class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm font-medium text-gray-600">Your Manifesto Progress</div>
+                    <div class="text-sm font-medium text-blue-800">25% Complete</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <div class="flex justify-between mt-2 text-xs text-gray-500">
+                    <span>Overview</span>
+                    <span>Economy</span>
+                    <span>Healthcare</span>
+                    <span>Education</span>
+                    <span>Complete</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Overview -->
+    <section class="py-20 manifesto-pattern">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="heading-font text-4xl mb-6">Our Vision for the Nation</h2>
+                    <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+                        This manifesto outlines our bold, practical plan to address the challenges of our time and build a future that works for everyone, not just the privileged few.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <div class="text-blue-800 text-5xl font-bold mb-4">01</div>
+                        <h3 class="heading-font text-2xl text-gray-900 mb-4">Economic Justice</h3>
+                        <p class="text-gray-600 mb-6">
+                            Creating an economy that works for all, not just the wealthy. Fair wages, worker rights, and support for small businesses.
+                        </p>
+                        <div class="badge badge-economy">
+                            <i class="fas fa-chart-line mr-2"></i> Economy & Jobs
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <div class="text-green-700 text-5xl font-bold mb-4">02</div>
+                        <h3 class="heading-font text-2xl text-gray-900 mb-4">Healthcare for All</h3>
+                        <p class="text-gray-600 mb-6">
+                            Universal healthcare coverage, mental health support, and affordable prescriptions for every citizen.
+                        </p>
+                        <div class="badge badge-healthcare">
+                            <i class="fas fa-heartbeat mr-2"></i> Healthcare
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-xl p-8">
+                        <div class="text-purple-700 text-5xl font-bold mb-4">03</div>
+                        <h3 class="heading-font text-2xl text-gray-900 mb-4">Green New Deal</h3>
+                        <p class="text-gray-600 mb-6">
+                            Ambitious climate action creating 2 million jobs while transitioning to 100% clean energy by 2035.
+                        </p>
+                        <div class="badge badge-environment">
+                            <i class="fas fa-leaf mr-2"></i> Environment
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Box -->
+                <div class="highlight-box mb-16">
+                    <div class="flex items-start">
+                        <i class="fas fa-quote-left text-amber-600 text-3xl mr-6 mt-2"></i>
+                        <div>
+                            <h3 class="heading-font text-2xl text-gray-900 mb-4">Our Promise to You</h3>
+                            <p class="text-gray-800 text-lg">
+                                This manifesto isn't just a collection of policies—it's our solemn commitment to build a nation where every child has access to quality education, every family has healthcare security, every worker earns a living wage, and every community thrives in a clean, sustainable environment.
+                            </p>
+                            <div class="mt-6 flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-blue-800 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user-tie text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-gray-900">Dr. Elena Rodriguez</div>
+                                    <div class="text-gray-600">Party President</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Areas Navigation -->
+    <section class="sticky top-16 z-30 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="overflow-x-auto">
+                <div class="flex space-x-4 min-w-max">
+                    <button class="tab-button active" data-tab="overview">
+                        <i class="fas fa-eye mr-2"></i> Overview
+                    </button>
+                    <button class="tab-button" data-tab="economy">
+                        <i class="fas fa-chart-line mr-2"></i> Economy & Jobs
+                    </button>
+                    <button class="tab-button" data-tab="healthcare">
+                        <i class="fas fa-heartbeat mr-2"></i> Healthcare
+                    </button>
+                    <button class="tab-button" data-tab="education">
+                        <i class="fas fa-graduation-cap mr-2"></i> Education
+                    </button>
+                    <button class="tab-button" data-tab="environment">
+                        <i class="fas fa-leaf mr-2"></i> Environment
+                    </button>
+                    <button class="tab-button" data-tab="justice">
+                        <i class="fas fa-gavel mr-2"></i> Justice & Security
+                    </button>
+                    <button class="tab-button" data-tab="governance">
+                        <i class="fas fa-university mr-2"></i> Governance
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Overview Tab -->
+                <div id="overview-tab" class="tab-content active">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        <div>
+                            <h3 class="heading-font text-3xl mb-8">Manifesto Overview</h3>
+                            <p class="text-gray-700 text-lg mb-6">
+                                Our 2024 manifesto represents the most comprehensive progressive policy platform in our nation's history. Developed through extensive consultation with experts, community leaders, and ordinary citizens, it addresses the urgent challenges of our time while building a foundation for lasting prosperity.
+                            </p>
+                            <p class="text-gray-700 text-lg mb-8">
+                                We believe in evidence-based solutions that put people first. This manifesto outlines exactly how we'll transform our economy, healthcare system, education, and environment to create a fairer, greener, and more just society for all.
+                            </p>
+                            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                                <h4 class="font-semibold text-blue-800 text-lg mb-3">Key Principles</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>People before profits in economic policy</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>Universal access to essential services</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>Sustainable development for future generations</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                        <span>Transparent and accountable governance</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="bg-white rounded-2xl shadow-lg p-8">
+                                <h4 class="heading-font text-2xl mb-6">Manifesto Highlights</h4>
+                                <div class="space-y-6">
+                                    <div class="flex items-start">
+                                        <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center mr-4">
+                                            <i class="fas fa-dollar-sign text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-semibold text-gray-900 mb-2">Economic Transformation</h5>
+                                            <p class="text-gray-600">$2 trillion investment in green infrastructure creating 2 million jobs</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mr-4">
+                                            <i class="fas fa-heart text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-semibold text-gray-900 mb-2">Healthcare for All</h5>
+                                            <p class="text-gray-600">Universal coverage including dental, vision, and mental health</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mr-4">
+                                            <i class="fas fa-graduation-cap text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-semibold text-gray-900 mb-2">Education Revolution</h5>
+                                            <p class="text-gray-600">Free college and vocational training for all citizens</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center mr-4">
+                                            <i class="fas fa-solar-panel text-teal-600"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-semibold text-gray-900 mb-2">Climate Action</h5>
+                                            <p class="text-gray-600">100% clean energy by 2035 with just transition for workers</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Economy Tab -->
+                <div id="economy-tab" class="tab-content hidden">
+                    <div class="mb-12">
+                        <h3 class="heading-font text-3xl mb-4">Economy & Jobs</h3>
+                        <p class="text-gray-600 text-lg mb-8">Building an economy that works for everyone, not just the wealthy.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                            <div class="policy-card economy rounded-2xl p-8">
+                                <div class="policy-icon economy">
+                                    <i class="fas fa-briefcase text-3xl text-red-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Job Creation & Infrastructure</h4>
+                                <p class="text-gray-600 mb-6">Create 2 million new jobs through green infrastructure projects and public works programs.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>$500B for renewable energy projects</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>$300B for public transportation</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Retraining programs for displaced workers</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-red-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Year 1-2 priority</span>
+                                </div>
+                            </div>
+
+                            <div class="policy-card economy rounded-2xl p-8">
+                                <div class="policy-icon economy">
+                                    <i class="fas fa-hand-holding-usd text-3xl text-red-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Fair Wages & Worker Rights</h4>
+                                <p class="text-gray-600 mb-6">Ensure every worker earns a living wage and has strong protections in the workplace.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>$25 minimum wage nationwide</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Paid family and medical leave</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Stronger union protections</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-red-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Year 1 priority legislation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-lg p-8">
+                            <h4 class="heading-font text-2xl mb-6">Economic Impact Analysis</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                                    <div class="text-3xl font-bold text-green-600 mb-2">2M+</div>
+                                    <div class="text-gray-700">New Jobs Created</div>
+                                </div>
+                                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                                    <div class="text-3xl font-bold text-blue-600 mb-2">$2T</div>
+                                    <div class="text-gray-700">Total Investment</div>
+                                </div>
+                                <div class="text-center p-6 bg-gray-50 rounded-xl">
+                                    <div class="text-3xl font-bold text-purple-600 mb-2">40%</div>
+                                    <div class="text-gray-700">Poverty Reduction Target</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Healthcare Tab -->
+                <div id="healthcare-tab" class="tab-content hidden">
+                    <div class="mb-12">
+                        <h3 class="heading-font text-3xl mb-4">Healthcare for All</h3>
+                        <p class="text-gray-600 text-lg mb-8">Quality healthcare as a fundamental right for every citizen.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                            <div class="policy-card healthcare rounded-2xl p-8">
+                                <div class="policy-icon healthcare">
+                                    <i class="fas fa-stethoscope text-3xl text-green-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Universal Healthcare System</h4>
+                                <p class="text-gray-600 mb-6">Comprehensive coverage including preventive care, dental, vision, and mental health services.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>No premiums or deductibles</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Prescription drug price controls</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>100 new community health centers</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-green-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>4-year implementation plan</span>
+                                </div>
+                            </div>
+
+                            <div class="policy-card healthcare rounded-2xl p-8">
+                                <div class="policy-icon healthcare">
+                                    <i class="fas fa-brain text-3xl text-green-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Mental Health & Wellness</h4>
+                                <p class="text-gray-600 mb-6">Comprehensive mental health services integrated into primary care nationwide.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>24/7 crisis hotline network</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>School-based mental health programs</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Substance abuse treatment expansion</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-green-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Year 1-2 priority funding</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-200">
+                            <h4 class="heading-font text-2xl mb-6">Healthcare Savings & Benefits</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-4">For Families</h5>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-heart text-green-500 mr-3"></i>
+                                            <span>Save $5,000+ annually on premiums</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-heart text-green-500 mr-3"></i>
+                                            <span>No more medical bankruptcy</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-heart text-green-500 mr-3"></i>
+                                            <span>Preventive care included</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-gray-900 mb-4">For Businesses</h5>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-center">
+                                            <i class="fas fa-building text-green-500 mr-3"></i>
+                                            <span>Eliminate healthcare administration costs</span>
+                                        </li>
+                                        <li class="flex items-center">
+                                            <i class="fas fa-building text-green-500 mr-3"></i>
+                                            <span>Healthier, more productive workforce</span>
+                                        </li>
+                                        <li class="fas fa-building text-green-500 mr-3"></li>
+                                            <span>Competitive advantage internationally</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Tab -->
+                <div id="education-tab" class="tab-content hidden">
+                    <div class="mb-12">
+                        <h3 class="heading-font text-3xl mb-4">Education Revolution</h3>
+                        <p class="text-gray-600 text-lg mb-8">From preschool to lifelong learning - education as the foundation of opportunity.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                            <div class="policy-card education rounded-2xl p-8">
+                                <div class="policy-icon education">
+                                    <i class="fas fa-school text-3xl text-purple-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Tuition-Free College & Training</h4>
+                                <p class="text-gray-600 mb-6">Make higher education and vocational training accessible to all, regardless of income.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Free public college tuition</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Student debt cancellation</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Vocational training programs</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-purple-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>Immediate implementation</span>
+                                </div>
+                            </div>
+
+                            <div class="policy-card education rounded-2xl p-8">
+                                <div class="policy-icon education">
+                                    <i class="fas fa-chalkboard-teacher text-3xl text-purple-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Teacher Support & Resources</h4>
+                                <p class="text-gray-600 mb-6">Invest in our educators and modernize our school infrastructure for 21st century learning.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>25% increase in teacher salaries</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Maximum 20 students per class</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Modern technology in every classroom</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-purple-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>3-year nationwide rollout</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 border border-purple-200">
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-2/3 mb-8 md:mb-0">
+                                    <h4 class="heading-font text-2xl mb-6">Early Childhood Education</h4>
+                                    <p class="text-gray-700 mb-6">
+                                        Universal pre-K for all 3- and 4-year-olds, ensuring every child starts school ready to succeed regardless of family income.
+                                    </p>
+                                    <div class="flex items-center text-purple-600">
+                                        <i class="fas fa-child text-2xl mr-3"></i>
+                                        <span class="font-semibold">Creating 500,000 new early education jobs</span>
+                                    </div>
+                                </div>
+                                <div class="md:w-1/3 text-center">
+                                    <div class="inline-block p-6 bg-white rounded-xl shadow-lg">
+                                        <i class="fas fa-baby text-5xl text-purple-600 mb-4"></i>
+                                        <div class="font-bold text-xl">Ages 3-4</div>
+                                        <div class="text-gray-600">Universal Pre-K</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environment Tab -->
+                <div id="environment-tab" class="tab-content hidden">
+                    <div class="mb-12">
+                        <h3 class="heading-font text-3xl mb-4">Green New Deal</h3>
+                        <p class="text-gray-600 text-lg mb-8">Ambitious climate action that creates jobs, protects communities, and builds a sustainable future.</p>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                            <div class="policy-card environment rounded-2xl p-8">
+                                <div class="policy-icon environment">
+                                    <i class="fas fa-solar-panel text-3xl text-teal-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Clean Energy Transition</h4>
+                                <p class="text-gray-600 mb-6">Achieve 100% clean electricity by 2035 while creating millions of good-paying jobs.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Massive renewable energy investment</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Grid modernization nationwide</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Community solar programs</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-teal-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>15-year implementation timeline</span>
+                                </div>
+                            </div>
+
+                            <div class="policy-card environment rounded-2xl p-8">
+                                <div class="policy-icon environment">
+                                    <i class="fas fa-recycle text-3xl text-teal-600"></i>
+                                </div>
+                                <h4 class="heading-font text-xl mb-4">Sustainable Infrastructure</h4>
+                                <p class="text-gray-600 mb-6">Transform our transportation, housing, and industrial systems for sustainability.</p>
+                                <ul class="space-y-3 mb-6">
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>High-speed rail network</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Electric vehicle infrastructure</span>
+                                    </li>
+                                    <li class="flex items-center">
+                                        <i class="fas fa-check text-green-500 mr-3"></i>
+                                        <span>Green building standards</span>
+                                    </li>
+                                </ul>
+                                <div class="flex items-center text-teal-600 font-medium">
+                                    <i class="fas fa-clock mr-2"></i>
+                                    <span>10-year infrastructure plan</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-2xl p-8 border border-teal-200">
+                            <h4 class="heading-font text-2xl mb-6">Climate Action Timeline</h4>
+                            <div class="space-y-6">
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center mr-6 border border-teal-200">
+                                        <span class="font-bold text-teal-600">2025</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900">Phase 1: Immediate Action</h5>
+                                        <p class="text-gray-600">Rejoin Paris Agreement, end fossil fuel subsidies, launch green jobs program</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center mr-6 border border-teal-200">
+                                        <span class="font-bold text-teal-600">2030</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900">Phase 2: Major Transition</h5>
+                                        <p class="text-gray-600">50% clean energy, electric vehicle dominance, carbon pricing implementation</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center mr-6 border border-teal-200">
+                                        <span class="font-bold text-teal-600">2035</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold text-gray-900">Phase 3: Full Implementation</h5>
+                                        <p class="text-gray-600">100% clean energy, carbon neutral economy, resilient infrastructure</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Policy Areas (Placeholder) -->
+                <div id="justice-tab" class="tab-content hidden">
+                    <div class="text-center py-12">
+                        <i class="fas fa-gavel text-6xl text-blue-600 mb-6"></i>
+                        <h3 class="heading-font text-3xl mb-4">Justice & Security</h3>
+                        <p class="text-gray-600 mb-8">Comprehensive criminal justice reform and community safety policies.</p>
+                        <button class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition">
+                            Download Justice Policy Paper
+                        </button>
+                    </div>
+                </div>
+
+                <div id="governance-tab" class="tab-content hidden">
+                    <div class="text-center py-12">
+                        <i class="fas fa-university text-6xl text-purple-600 mb-6"></i>
+                        <h3 class="heading-font text-3xl mb-4">Governance & Anti-Corruption</h3>
+                        <p class="text-gray-600 mb-8">Transparent government, election reform, and anti-corruption measures.</p>
+                        <button class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition">
+                            Download Governance Paper
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="download-card p-10">
+                    <div class="flex flex-col lg:flex-row items-center">
+                        <div class="lg:w-2/3 mb-10 lg:mb-0">
+                            <h3 class="heading-font text-3xl text-white mb-6">Download the Full Manifesto</h3>
+                            <p class="text-gray-300 mb-8 text-lg">
+                                Get the complete 120-page document with detailed policy proposals, implementation timelines, budget allocations, and economic analysis.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                <button class="px-6 py-4 bg-white text-gray-900 font-semibold rounded-lg hover:bg-gray-100 transition flex items-center justify-center">
+                                    <i class="fas fa-file-pdf text-red-600 mr-3 text-xl"></i>
+                                    PDF Version (5MB)
+                                </button>
+                                <button class="px-6 py-4 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
+                                    <i class="fas fa-file-alt mr-3 text-xl"></i>
+                                    Text Version (Accessible)
+                                </button>
+                            </div>
+                            <div class="text-gray-400 text-sm">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Available in English, Spanish, Mandarin, Arabic, and French
+                            </div>
+                        </div>
+                        <div class="lg:w-1/3 text-center">
+                            <div class="inline-block p-8 bg-white/10 backdrop-blur-sm rounded-2xl">
+                                <i class="fas fa-download text-6xl mb-6"></i>
+                                <div class="text-white text-2xl font-bold mb-2">120 Pages</div>
+                                <div class="text-gray-300">Complete Policy Platform</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="heading-font text-4xl mb-6">Manifesto FAQs</h2>
+                    <p class="text-gray-600">Common questions about our policy platform and implementation plans.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="faq-item p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <span class="font-semibold text-lg text-gray-900">How will you pay for these programs?</span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-4">
+                            <p class="text-gray-600">
+                                Our programs will be funded through a combination of fair taxation on corporations and the wealthiest 1%, closing tax loopholes, redirecting military spending, and generating economic growth through infrastructure investment. The Green New Deal alone will pay for itself through job creation and economic expansion.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <span class="font-semibold text-lg text-gray-900">What's the timeline for implementation?</span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-4">
+                            <p class="text-gray-600">
+                                We have a phased implementation plan: Immediate actions in Year 1 (student debt relief, minimum wage increase), major legislation in Years 1-2 (healthcare, climate), and full implementation of complex systems by Year 4. Each policy has detailed timelines in the full manifesto.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <span class="font-semibold text-lg text-gray-900">How will this affect small businesses?</span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-4">
+                            <p class="text-gray-600">
+                                Small businesses will benefit from universal healthcare (eliminating their biggest administrative cost), increased consumer spending power, and access to green energy incentives. We'll provide transition support and tax credits for small businesses adapting to new regulations.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item p-6">
+                        <button class="faq-question w-full text-left flex justify-between items-center">
+                            <span class="font-semibold text-lg text-gray-900">What about rural communities?</span>
+                            <i class="fas fa-chevron-down text-gray-500"></i>
+                        </button>
+                        <div class="faq-answer hidden mt-4">
+                            <p class="text-gray-600">
+                                Rural communities are central to our plan. We'll invest in rural broadband, healthcare clinics, sustainable agriculture, and green energy projects that create local jobs. Our education plan includes support for rural schools and vocational training for rural economies.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Resources -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="heading-font text-4xl text-center mb-12">Related Resources</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-2xl text-red-600"></i>
+                        </div>
+                        <h3 class="heading-font text-xl mb-4">Economic Impact Report</h3>
+                        <p class="text-gray-600 mb-6">Detailed analysis of job creation, GDP growth, and fiscal impact of our economic policies.</p>
+                        <button class="text-red-600 font-semibold flex items-center">
+                            Download PDF <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-heartbeat text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="heading-font text-xl mb-4">Healthcare White Paper</h3>
+                        <p class="text-gray-600 mb-6">Comprehensive study on universal healthcare implementation and cost savings.</p>
+                        <button class="text-green-600 font-semibold flex items-center">
+                            Download PDF <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-lg transition">
+                        <div class="w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-leaf text-2xl text-teal-600"></i>
+                        </div>
+                        <h3 class="heading-font text-xl mb-4">Climate Action Plan</h3>
+                        <p class="text-gray-600 mb-6">Detailed roadmap for achieving 100% clean energy and carbon neutrality.</p>
+                        <button class="text-teal-600 font-semibold flex items-center">
+                            Download PDF <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-16 pb-8 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-blue-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-landmark text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <div class="heading-font text-xl">Progressive Vision</div>
+                            <div class="text-sm text-gray-400">Building a Better Tomorrow</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        A progressive political party committed to social justice, economic opportunity, and environmental sustainability.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Policy Areas</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#economy" class="text-gray-400 hover:text-white">Economy & Jobs</a></li>
+                        <li><a href="#healthcare" class="text-gray-400 hover:text-white">Healthcare</a></li>
+                        <li><a href="#education" class="text-gray-400 hover:text-white">Education</a></li>
+                        <li><a href="#environment" class="text-gray-400 hover:text-white">Environment</a></li>
+                        <li><a href="#justice" class="text-gray-400 hover:text-white">Justice & Security</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="manifesto.html" class="text-gray-400 hover:text-white">Manifesto</a></li>
+                        <li><a href="candidates.html" class="text-gray-400 hover:text-white">Candidates</a></li>
+                        <li><a href="news.html" class="text-gray-400 hover:text-white">News</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-red-400"></i>
+                            <span class="text-gray-400">123 Democracy Ave, Capital City</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-green-400"></i>
+                            <span class="text-gray-400">info@progressivevision.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Progressive Vision Party. All rights reserved.</p>
+                <p class="mt-2 text-sm">Political advertisement paid for by Progressive Vision Party.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="floating-action">
+        <button id="scrollToTop" class="w-14 h-14 bg-gradient-to-br from-red-600 to-blue-800 text-white rounded-full shadow-xl flex items-center justify-center hover:shadow-2xl transition">
+            <i class="fas fa-arrow-up text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="heading-font text-3xl text-gray-900">Manifesto Overview Video</h3>
+                    <button id="closeVideoModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <div class="bg-gray-900 h-96 rounded-xl flex items-center justify-center">
+                    <div class="text-center text-white">
+                        <i class="fas fa-play-circle text-8xl mb-6"></i>
+                        <p class="text-2xl font-bold">Manifesto Video Introduction</p>
+                        <p class="text-gray-400 mt-4">In a real implementation, this would play our manifesto overview video</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal-overlay">
+        <div class="modal-content max-w-md">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="heading-font text-2xl text-gray-900">Share Manifesto</h3>
+                    <button id="closeShareModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <div class="space-y-6">
+                    <p class="text-gray-600">Share our manifesto with friends, family, and colleagues.</p>
+                    <div class="flex justify-center space-x-6 text-3xl">
+                        <button class="text-blue-600 hover:text-blue-800">
+                            <i class="fab fa-facebook"></i>
+                        </button>
+                        <button class="text-blue-400 hover:text-blue-600">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="text-red-500 hover:text-red-700">
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                        <button class="text-gray-700 hover:text-gray-900">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                        <button class="text-blue-700 hover:text-blue-900">
+                            <i class="fab fa-linkedin"></i>
+                        </button>
+                    </div>
+                    <div class="mt-6">
+                        <label class="block text-gray-700 font-medium mb-3">Or copy link</label>
+                        <div class="flex">
+                            <input type="text" readonly value="https://progressivevision.org/manifesto" class="flex-grow px-4 py-3 border border-gray-300 rounded-l-lg">
+                            <button id="copyLink" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-r-lg hover:bg-blue-700">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Tab Navigation
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Update active tab button
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                // Show active content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    content.classList.add('hidden');
+                });
+                
+                const activeContent = document.getElementById(`${tabId}-tab`);
+                if (activeContent) {
+                    activeContent.classList.remove('hidden');
+                    activeContent.classList.add('active');
+                    
+                    // Update progress bar
+                    const progressMap = {
+                        'overview': 25,
+                        'economy': 40,
+                        'healthcare': 60,
+                        'education': 80,
+                        'environment': 90,
+                        'justice': 95,
+                        'governance': 100
+                    };
+                    
+                    if (progressMap[tabId]) {
+                        const progressFill = document.querySelector('.progress-fill');
+                        progressFill.style.width = `${progressMap[tabId]}%`;
+                    }
+                }
+            });
+        });
+        
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.closest('.faq-item');
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = question.querySelector('i');
+                
+                // Toggle current item
+                faqItem.classList.toggle('active');
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+                
+                // Close other items
+                faqQuestions.forEach(otherQuestion => {
+                    if (otherQuestion !== question) {
+                        const otherItem = otherQuestion.closest('.faq-item');
+                        const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherIcon = otherQuestion.querySelector('i');
+                        
+                        otherItem.classList.remove('active');
+                        otherAnswer.classList.add('hidden');
+                        otherIcon.classList.remove('fa-chevron-up');
+                        otherIcon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+        
+        // Video Modal
+        const videoModal = document.getElementById('videoModal');
+        const watchManifestoVideo = document.getElementById('watchManifestoVideo');
+        const closeVideoModal = document.getElementById('closeVideoModal');
+        
+        watchManifestoVideo.addEventListener('click', () => {
+            videoModal.style.display = 'flex';
+        });
+        
+        closeVideoModal.addEventListener('click', () => {
+            videoModal.style.display = 'none';
+        });
+        
+        // Share Modal
+        const shareModal = document.getElementById('shareModal');
+        const shareManifesto = document.getElementById('shareManifesto');
+        const closeShareModal = document.getElementById('closeShareModal');
+        
+        shareManifesto.addEventListener('click', () => {
+            shareModal.style.display = 'flex';
+        });
+        
+        closeShareModal.addEventListener('click', () => {
+            shareModal.style.display = 'none';
+        });
+        
+        // Copy Link
+        const copyLink = document.getElementById('copyLink');
+        if (copyLink) {
+            copyLink.addEventListener('click', () => {
+                const linkInput = document.querySelector('input[value*="manifesto"]');
+                linkInput.select();
+                document.execCommand('copy');
+                
+                const originalText = copyLink.textContent;
+                copyLink.textContent = 'Copied!';
+                copyLink.style.backgroundColor = '#059669';
+                
+                setTimeout(() => {
+                    copyLink.textContent = originalText;
+                    copyLink.style.backgroundColor = '';
+                }, 2000);
+            });
+        }
+        
+        // Download Manifesto
+        const downloadManifesto = document.getElementById('downloadManifesto');
+        if (downloadManifesto) {
+            downloadManifesto.addEventListener('click', () => {
+                downloadManifesto.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Downloading...';
+                
+                setTimeout(() => {
+                    alert('Manifesto downloaded successfully!');
+                    downloadManifesto.innerHTML = '<i class="fas fa-download mr-2"></i> Download Full Manifesto';
+                }, 1500);
+            });
+        }
+        
+        // Scroll to Top
+        const scrollToTop = document.getElementById('scrollToTop');
+        if (scrollToTop) {
+            scrollToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Show/hide based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    scrollToTop.style.opacity = '1';
+                    scrollToTop.style.transform = 'translateY(0)';
+                } else {
+                    scrollToTop.style.opacity = '0';
+                    scrollToTop.style.transform = 'translateY(20px)';
+                }
+            });
+            
+            // Initial state
+            scrollToTop.style.opacity = '0';
+            scrollToTop.style.transform = 'translateY(20px)';
+        }
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === videoModal) videoModal.style.display = 'none';
+            if (e.target === shareModal) shareModal.style.display = 'none';
+        });
+        
+        // Policy card animations
+        const policyCards = document.querySelectorAll('.policy-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        policyCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateX(-20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Set active navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.href.includes('manifesto.html')) {
+                link.classList.add('nav-active');
+            }
+        });
+    </script>
+</body>
+</html>

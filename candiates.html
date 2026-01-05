@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Candidates | Progressive Vision Party</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc2626;
+            --secondary: #1e3a8a;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: var(--dark);
+        }
+        
+        .heading-font {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        .candidates-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23dc2626' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .candidate-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(220, 38, 38, 0.1);
+        }
+        
+        .candidate-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(220, 38, 38, 0.25);
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .badge-incumbent { background-color: #dcfce7; color: #166534; }
+        .badge-challenger { background-color: #dbeafe; color: #1e40af; }
+        .badge-open-seat { background-color: #fef3c7; color: #92400e; }
+        .badge-woman { background-color: #fce7f3; color: #9d174d; }
+        .badge-youth { background-color: #ecfccb; color: #365314; }
+        
+        .nav-active {
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .candidates-hero {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.95) 0%, rgba(30, 58, 138, 0.9) 100%);
+        }
+        
+        .filter-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .filter-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .filter-button:not(.active):hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        
+        .candidate-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .candidate-avatar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: conic-gradient(var(--primary), var(--secondary), var(--accent), var(--primary));
+            animation: rotate 4s linear infinite;
+        }
+        
+        .candidate-avatar::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: #f1f5f9;
+            border-radius: 50%;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .district-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1.5rem;
+            max-width: 1000px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .constituency-map {
+            height: 200px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 40;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-action:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+        
+        .tab-button {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tab-button.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .tab-button:not(.active):hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        
+        .region-selector {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .region-selector select {
+            appearance: none;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .region-selector::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #6b7280;
+        }
+        
+        .compare-checkbox {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 0.375rem;
+            border: 2px solid #d1d5db;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .compare-checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-blue-800 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-landmark text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <div class="heading-font text-2xl text-gray-900">Progressive Vision</div>
+                        <div class="text-xs text-gray-600 font-medium">Building a Better Tomorrow</div>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="font-medium hover:text-red-600 transition">Home</a>
+                    <a href="about.html" class="font-medium hover:text-red-600 transition">About</a>
+                    <a href="manifesto.html" class="font-medium hover:text-red-600 transition">Manifesto</a>
+                    <a href="candidates.html" class="font-medium nav-active">Candidates</a>
+                    <a href="news.html" class="font-medium hover:text-red-600 transition">News</a>
+                    <a href="get-involved.html" class="px-6 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition">
+                        Join Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="menuToggle" class="lg:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden hidden py-4 border-t">
+                <div class="flex flex-col space-y-4">
+                    <a href="index.html" class="font-medium hover:text-red-600">Home</a>
+                    <a href="about.html" class="font-medium hover:text-red-600">About</a>
+                    <a href="manifesto.html" class="font-medium hover:text-red-600">Manifesto</a>
+                    <a href="candidates.html" class="font-medium text-red-600">Candidates</a>
+                    <a href="news.html" class="font-medium hover:text-red-600">News</a>
+                    <a href="get-involved.html" class="px-4 py-2 bg-red-600 text-white font-semibold rounded-lg text-center">
+                        Join Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="candidates-hero text-white">
+        <div class="container mx-auto px-4 py-24">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                    <div class="lg:w-2/3">
+                        <div class="inline-flex items-center px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-6">
+                            <i class="fas fa-user-tie mr-2"></i> MEET OUR TEAM
+                        </div>
+                        <h1 class="heading-font text-5xl md:text-6xl mb-6 leading-tight">
+                            Our <span class="text-yellow-300">Candidates</span> for Change
+                        </h1>
+                        <p class="text-xl opacity-95 mb-10 max-w-3xl">
+                            Meet the diverse, qualified, and passionate individuals running to represent you and implement our progressive vision for a better future.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button id="findMyCandidate" class="px-8 py-3 bg-white text-red-700 font-semibold rounded-lg hover:bg-gray-100 transition">
+                                <i class="fas fa-search-location mr-2"></i> Find My Candidate
+                            </button>
+                            <button id="compareCandidates" class="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition">
+                                <i class="fas fa-balance-scale mr-2"></i> Compare Candidates
+                            </button>
+                            <button id="downloadCandidateList" class="px-8 py-3 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition">
+                                <i class="fas fa-download mr-2"></i> Candidate List
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/3">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-users text-6xl mb-4 opacity-80"></i>
+                                <div class="text-2xl font-bold">285+</div>
+                                <div class="text-white/80">Candidates Nationwide</div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span>Women Candidates</span>
+                                    <span class="font-bold">45%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span>Under 40 Years Old</span>
+                                    <span class="font-bold">38%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span>First-Time Candidates</span>
+                                    <span class="font-bold">32%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span>Incumbents</span>
+                                    <span class="font-bold">68%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Candidate Stats -->
+    <section class="py-12 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stats-card">
+                    <div class="text-3xl font-bold text-red-600 mb-2">285+</div>
+                    <div class="text-gray-700 font-medium">Total Candidates</div>
+                    <div class="text-gray-500 text-sm">Running in 2024 Election</div>
+                </div>
+                <div class="stats-card">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">128</div>
+                    <div class="text-gray-700 font-medium">Women Candidates</div>
+                    <div class="text-gray-500 text-sm">45% Representation</div>
+                </div>
+                <div class="stats-card">
+                    <div class="text-3xl font-bold text-green-600 mb-2">108</div>
+                    <div class="text-gray-700 font-medium">Under 40</div>
+                    <div class="text-gray-500 text-sm">Young Leaders</div>
+                </div>
+                <div class="stats-card">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">50</div>
+                    <div class="text-gray-700 font-medium">Key Districts</div>
+                    <div class="text-gray-500 text-sm">Targeted for Victory</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="candidates-pattern py-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header with Filters -->
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
+                    <div>
+                        <h2 class="heading-font text-4xl mb-2">Meet Our Candidates</h2>
+                        <p class="text-gray-600">Browse by region, district, or candidate type</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+                        <div class="region-selector">
+                            <select id="regionFilter">
+                                <option value="all">All Regions</option>
+                                <option value="north">Northern Region</option>
+                                <option value="south">Southern Region</option>
+                                <option value="east">Eastern Region</option>
+                                <option value="west">Western Region</option>
+                                <option value="central">Central Region</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex gap-2 flex-wrap">
+                            <button class="filter-button active" data-filter="all">All</button>
+                            <button class="filter-button" data-filter="incumbent">Incumbents</button>
+                            <button class="filter-button" data-filter="challenger">Challengers</button>
+                            <button class="filter-button" data-filter="woman">Women</button>
+                            <button class="filter-button" data-filter="youth">Youth</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Candidate Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <!-- Candidate 1 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="central" data-type="incumbent woman">
+                        <div class="district-badge text-red-700">Central District</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">Dr. Sarah Chen</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Central District</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-incumbent">
+                                    <i class="fas fa-award mr-1"></i> Incumbent
+                                </span>
+                                <span class="badge badge-woman">
+                                    <i class="fas fa-female mr-1"></i> Woman Leader
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Former economics professor with 12 years of public service. Champion of healthcare reform and education funding.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="1">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="1">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="1">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 2 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="north" data-type="challenger youth">
+                        <div class="district-badge text-green-700">Northern Region</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">Marcus Johnson</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Northern Region</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-challenger">
+                                    <i class="fas fa-bullhorn mr-1"></i> Challenger
+                                </span>
+                                <span class="badge badge-youth">
+                                    <i class="fas fa-user-graduate mr-1"></i> Youth Candidate
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Environmental lawyer and community organizer. Focused on climate action and rural economic development.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="2">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="2">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="2">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 3 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="south" data-type="incumbent">
+                        <div class="district-badge text-blue-700">Southern District</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">Maria Rodriguez</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Southern District</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-incumbent">
+                                    <i class="fas fa-award mr-1"></i> Incumbent
+                                </span>
+                                <span class="badge badge-woman">
+                                    <i class="fas fa-female mr-1"></i> Woman Leader
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Former public defender and criminal justice reform advocate. Champion of voting rights and police accountability.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="3">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="3">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="3">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 4 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="west" data-type="challenger woman youth">
+                        <div class="district-badge text-purple-700">Western Region</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">Aisha Patel</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Western Region</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-challenger">
+                                    <i class="fas fa-bullhorn mr-1"></i> Challenger
+                                </span>
+                                <span class="badge badge-woman">
+                                    <i class="fas fa-female mr-1"></i> Woman Leader
+                                </span>
+                                <span class="badge badge-youth">
+                                    <i class="fas fa-user-graduate mr-1"></i> Youth Candidate
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Tech entrepreneur and education reform advocate. Focused on digital equity and STEM education funding.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="4">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="4">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="4">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 5 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="east" data-type="incumbent">
+                        <div class="district-badge text-amber-700">Eastern District</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">Robert Kim</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Eastern District</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-incumbent">
+                                    <i class="fas fa-award mr-1"></i> Incumbent
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Environmental scientist and former coastal conservation director. Expert in climate adaptation and green infrastructure.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="5">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="5">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="5">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate 6 -->
+                    <div class="candidate-card rounded-2xl overflow-hidden relative" data-region="central" data-type="challenger">
+                        <div class="district-badge text-indigo-700">Central Metro</div>
+                        <div class="p-8 pt-16">
+                            <div class="candidate-avatar">
+                                <i class="fas fa-user text-4xl text-gray-600 relative z-10"></i>
+                            </div>
+                            <h3 class="heading-font text-2xl text-center text-gray-900 mb-2">David Miller</h3>
+                            <p class="text-gray-600 text-center mb-4">Candidate for Central Metro</p>
+                            
+                            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                                <span class="badge badge-challenger">
+                                    <i class="fas fa-bullhorn mr-1"></i> Challenger
+                                </span>
+                                <span class="badge badge-youth">
+                                    <i class="fas fa-user-graduate mr-1"></i> Youth Candidate
+                                </span>
+                            </div>
+                            
+                            <p class="text-gray-600 text-center mb-6">
+                                Union organizer and workers' rights advocate. Focused on affordable housing and public transportation expansion.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3">
+                                <button class="candidate-detail-btn w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="6">
+                                    <i class="fas fa-user-circle mr-2"></i> View Profile
+                                </button>
+                                <div class="flex gap-2">
+                                    <button class="donate-btn flex-1 py-2 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition" data-candidate="6">
+                                        <i class="fas fa-heart mr-2"></i> Donate
+                                    </button>
+                                    <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="6">
+                                        <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center">
+                    <button id="loadMoreCandidates" class="px-8 py-3 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition">
+                        <i class="fas fa-redo mr-2"></i> Load More Candidates
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elected Representatives -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="heading-font text-4xl mb-4">Current Elected Representatives</h2>
+                    <p class="text-gray-600">Our proven leaders currently serving in government</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900">Representative</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900">Constituency</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900">Position</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900">Committee</th>
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900">Years Served</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-user text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Dr. Sarah Chen</div>
+                                            <div class="text-sm text-gray-500">Central District</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">Central District</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                                        Parliament Member
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">Health & Education</td>
+                                <td class="py-4 px-6">12 Years</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-user text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Maria Rodriguez</div>
+                                            <div class="text-sm text-gray-500">Southern District</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">Southern District</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                                        Parliament Member
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">Justice Reform</td>
+                                <td class="py-4 px-6">8 Years</td>
+                            </tr>
+                            <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-user text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Robert Kim</div>
+                                            <div class="text-sm text-gray-500">Eastern District</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6">Eastern District</td>
+                                <td class="py-4 px-6">
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                                        Committee Chair
+                                    </span>
+                                </td>
+                                <td class="py-4 px-6">Environment</td>
+                                <td class="py-4 px-6">10 Years</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find Your Candidate -->
+    <section class="py-20 bg-gradient-to-r from-blue-50 to-cyan-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-10">
+                    <div class="text-center mb-10">
+                        <h2 class="heading-font text-4xl mb-4">Find Your Candidate</h2>
+                        <p class="text-gray-600">Enter your address to find which Progressive Vision candidate represents your area</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-3">Enter Your Address</label>
+                                <input type="text" placeholder="Street, City, ZIP Code" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500">
+                            </div>
+                            <button class="w-full py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition">
+                                <i class="fas fa-search mr-2"></i> Find My Candidate
+                            </button>
+                        </div>
+                        
+                        <div>
+                            <div class="constituency-map">
+                                <div class="text-center">
+                                    <i class="fas fa-map-marked-alt text-5xl text-blue-600 mb-4"></i>
+                                    <div class="font-bold text-gray-700">District Map</div>
+                                    <div class="text-gray-600 text-sm">Interactive constituency map</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 pt-8 border-t border-gray-200">
+                        <h3 class="font-semibold text-lg mb-4">Voting Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center p-4 bg-gray-50 rounded-xl">
+                                <i class="fas fa-calendar-alt text-2xl text-red-600 mb-3"></i>
+                                <div class="font-semibold">Election Day</div>
+                                <div class="text-gray-600 text-sm">November 5, 2024</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-xl">
+                                <i class="fas fa-vote-yea text-2xl text-blue-600 mb-3"></i>
+                                <div class="font-semibold">Early Voting</div>
+                                <div class="text-gray-600 text-sm">Oct 15 - Nov 1</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-xl">
+                                <i class="fas fa-user-check text-2xl text-green-600 mb-3"></i>
+                                <div class="font-semibold">Registration</div>
+                                <div class="text-gray-600 text-sm">Deadline: Oct 10</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Performance -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="heading-font text-4xl mb-4">Past Performance & Achievements</h2>
+                    <p class="text-gray-600">Our track record of success in previous elections</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="text-center p-8 bg-gradient-to-br from-red-50 to-pink-50 rounded-2xl">
+                        <div class="text-5xl font-bold text-red-600 mb-4">2020</div>
+                        <h3 class="text-xl font-semibold mb-4">Historic Gains</h3>
+                        <p class="text-gray-600 mb-6">+42 seats gained nationwide, becoming second largest party</p>
+                        <div class="text-3xl font-bold text-red-600">42</div>
+                        <div class="text-gray-600">Seats Gained</div>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl">
+                        <div class="text-5xl font-bold text-blue-600 mb-4">2018</div>
+                        <h3 class="text-xl font-semibold mb-4">Midterm Success</h3>
+                        <p class="text-gray-600 mb-6">Record youth turnout led to historic gains in key districts</p>
+                        <div class="text-3xl font-bold text-blue-600">28</div>
+                        <div class="text-gray-600">New Seats Won</div>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl">
+                        <div class="text-5xl font-bold text-green-600 mb-4">2016</div>
+                        <h3 class="text-xl font-semibold mb-4">Breakthrough Election</h3>
+                        <p class="text-gray-600 mb-6">First time winning representation in all regions of the country</p>
+                        <div class="text-3xl font-bold text-green-600">15</div>
+                        <div class="text-gray-600">Regions Represented</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Candidates -->
+    <section class="py-20 bg-gradient-to-r from-red-600 to-red-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="heading-font text-4xl mb-8">Support Our Candidates</h2>
+                <p class="text-xl opacity-95 mb-12 max-w-3xl mx-auto">
+                    Help our candidates win by volunteering, donating, or spreading the word in your community.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <button class="px-10 py-4 bg-white text-red-700 font-semibold rounded-lg hover:bg-gray-100 transition text-lg">
+                        <i class="fas fa-hands-helping mr-3"></i> Volunteer
+                    </button>
+                    <button class="px-10 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white/10 transition text-lg">
+                        <i class="fas fa-donate mr-3"></i> Donate to Campaign
+                    </button>
+                    <button class="px-10 py-4 bg-blue-800 text-white font-semibold rounded-lg hover:bg-blue-900 transition text-lg">
+                        <i class="fas fa-bullhorn mr-3"></i> Spread the Word
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-16 pb-8 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-red-600 to-blue-800 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-landmark text-xl text-white"></i>
+                        </div>
+                        <div>
+                            <div class="heading-font text-xl">Progressive Vision</div>
+                            <div class="text-sm text-gray-400">Building a Better Tomorrow</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        A progressive political party committed to social justice, economic opportunity, and environmental sustainability.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Candidates</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#north" class="text-gray-400 hover:text-white">Northern Region</a></li>
+                        <li><a href="#south" class="text-gray-400 hover:text-white">Southern Region</a></li>
+                        <li><a href="#east" class="text-gray-400 hover:text-white">Eastern Region</a></li>
+                        <li><a href="#west" class="text-gray-400 hover:text-white">Western Region</a></li>
+                        <li><a href="#central" class="text-gray-400 hover:text-white">Central Region</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="manifesto.html" class="text-gray-400 hover:text-white">Manifesto</a></li>
+                        <li><a href="candidates.html" class="text-gray-400 hover:text-white">Candidates</a></li>
+                        <li><a href="news.html" class="text-gray-400 hover:text-white">News</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 mt-1 text-red-400"></i>
+                            <span class="text-gray-400">123 Democracy Ave, Capital City</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mr-3 mt-1 text-green-400"></i>
+                            <span class="text-gray-400">info@progressivevision.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Progressive Vision Party. All rights reserved.</p>
+                <p class="mt-2 text-sm">Political advertisement paid for by Progressive Vision Party.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="floating-action">
+        <button id="scrollToTop" class="w-14 h-14 bg-gradient-to-br from-red-600 to-blue-800 text-white rounded-full shadow-xl flex items-center justify-center hover:shadow-2xl transition">
+            <i class="fas fa-arrow-up text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Candidate Detail Modal -->
+    <div id="candidateModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="heading-font text-3xl text-gray-900">Candidate Profile</h3>
+                    <button id="closeCandidateModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <div id="candidateModalContent">
+                    <!-- Content loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Candidates Modal -->
+    <div id="compareModal" class="modal-overlay">
+        <div class="modal-content max-w-6xl">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="heading-font text-3xl text-gray-900">Compare Candidates</h3>
+                    <button id="closeCompareModal" class="text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+                </div>
+                <div id="compareModalContent">
+                    <div class="text-center py-12">
+                        <i class="fas fa-balance-scale text-6xl text-gray-300 mb-6"></i>
+                        <h4 class="text-xl font-semibold text-gray-700 mb-4">Compare Up to 3 Candidates</h4>
+                        <p class="text-gray-600 mb-8">Select candidates to compare their positions, experience, and priorities.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                            <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center">
+                                <div class="compare-checkbox mx-auto mb-4" data-candidate="1"></div>
+                                <div class="font-semibold text-gray-900 mb-2">Dr. Sarah Chen</div>
+                                <div class="text-gray-600 text-sm">Central District</div>
+                            </div>
+                            <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center">
+                                <div class="compare-checkbox mx-auto mb-4" data-candidate="2"></div>
+                                <div class="font-semibold text-gray-900 mb-2">Marcus Johnson</div>
+                                <div class="text-gray-600 text-sm">Northern Region</div>
+                            </div>
+                            <div class="border-2 border-dashed border-gray-300 rounded-2xl p-8 text-center">
+                                <div class="compare-checkbox mx-auto mb-4" data-candidate="3"></div>
+                                <div class="font-semibold text-gray-900 mb-2">Maria Rodriguez</div>
+                                <div class="text-gray-600 text-sm">Southern District</div>
+                            </div>
+                        </div>
+                        
+                        <button id="showComparison" class="px-8 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" disabled>
+                            Compare Selected Candidates
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Candidate data
+        const candidates = {
+            1: {
+                name: "Dr. Sarah Chen",
+                district: "Central District",
+                position: "Candidate for Central District",
+                type: ["incumbent", "woman"],
+                bio: "Dr. Sarah Chen is a former economics professor and public servant with 12 years of experience in government. She holds a PhD in Economics from National University and has authored several influential policy papers on healthcare reform and education funding.",
+                experience: [
+                    "Member of Parliament (2012-Present)",
+                    "Professor of Economics, National University (2005-2012)",
+                    "Economic Policy Advisor, Ministry of Finance (2008-2010)"
+                ],
+                achievements: [
+                    "Authored the Healthcare Expansion Act of 2018",
+                    "Secured $500M in education funding for Central District",
+                    "Led bipartisan tax reform reducing burden on middle class"
+                ],
+                priorities: ["Healthcare Reform", "Education Funding", "Economic Justice"],
+                contact: "sarah.chen@progressivevision.org",
+                website: "sarahchen2024.org"
+            },
+            2: {
+                name: "Marcus Johnson",
+                district: "Northern Region",
+                position: "Candidate for Northern Region",
+                type: ["challenger", "youth"],
+                bio: "Marcus Johnson is an environmental lawyer and community organizer who has dedicated his career to protecting our natural resources and fighting for climate justice. He previously worked with indigenous communities on land rights and environmental protection.",
+                experience: [
+                    "Environmental Lawyer, Justice for Earth (2018-Present)",
+                    "Community Organizer, Climate Action Now (2015-2018)",
+                    "Policy Analyst, Environmental Defense Fund (2013-2015)"
+                ],
+                achievements: [
+                    "Successfully litigated 15 environmental protection cases",
+                    "Organized the largest climate rally in Northern Region history",
+                    "Developed community solar program for rural areas"
+                ],
+                priorities: ["Climate Action", "Rural Development", "Indigenous Rights"],
+                contact: "marcus.johnson@progressivevision.org",
+                website: "marcusjohnson2024.org"
+            },
+            3: {
+                name: "Maria Rodriguez",
+                district: "Southern District",
+                position: "Candidate for Southern District",
+                type: ["incumbent", "woman"],
+                bio: "Maria Rodriguez is a former public defender and criminal justice reform advocate with 8 years of legislative experience. She has been a consistent voice for marginalized communities and a champion of voting rights and police accountability.",
+                experience: [
+                    "Member of Parliament (2016-Present)",
+                    "Public Defender, Southern District (2008-2016)",
+                    "Civil Rights Attorney, Justice Initiative (2005-2008)"
+                ],
+                achievements: [
+                    "Authored the Voting Rights Protection Act",
+                    "Led police accountability reform legislation",
+                    "Expanded legal aid services for low-income residents"
+                ],
+                priorities: ["Criminal Justice Reform", "Voting Rights", "Police Accountability"],
+                contact: "maria.rodriguez@progressivevision.org",
+                website: "mariarodriguez2024.org"
+            }
+        };
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Filter Candidates
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const regionFilter = document.getElementById('regionFilter');
+        const candidateCards = document.querySelectorAll('.candidate-card');
+        
+        function filterCandidates() {
+            const region = regionFilter.value;
+            const activeFilter = document.querySelector('.filter-button.active').dataset.filter;
+            
+            candidateCards.forEach(card => {
+                const cardRegion = card.dataset.region;
+                const cardTypes = card.dataset.type.split(' ');
+                
+                let regionMatch = region === 'all' || cardRegion === region;
+                let filterMatch = activeFilter === 'all' || cardTypes.includes(activeFilter);
+                
+                if (regionMatch && filterMatch) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                filterCandidates();
+            });
+        });
+        
+        regionFilter.addEventListener('change', filterCandidates);
+        
+        // Candidate Detail Modal
+        const candidateModal = document.getElementById('candidateModal');
+        const closeCandidateModal = document.getElementById('closeCandidateModal');
+        const candidateDetailBtns = document.querySelectorAll('.candidate-detail-btn');
+        
+        candidateDetailBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const candidateId = btn.dataset.candidate;
+                const candidate = candidates[candidateId];
+                
+                if (candidate) {
+                    document.getElementById('candidateModalContent').innerHTML = `
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-1">
+                                <div class="bg-gradient-to-br from-red-50 to-pink-50 p-8 rounded-2xl text-center">
+                                    <div class="w-32 h-32 bg-gradient-to-br from-red-600 to-blue-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fas fa-user-tie text-5xl text-white"></i>
+                                    </div>
+                                    <h4 class="heading-font text-2xl text-gray-900">${candidate.name}</h4>
+                                    <p class="text-gray-600 mb-6">${candidate.position}</p>
+                                    
+                                    <div class="space-y-4 mb-8">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-envelope text-red-600 mr-3"></i>
+                                            <span>${candidate.contact}</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-globe text-blue-600 mr-3"></i>
+                                            <span>${candidate.website}</span>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <i class="fas fa-map-marker-alt text-green-600 mr-3"></i>
+                                            <span>${candidate.district}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-2">
+                                        <button class="donate-btn flex-1 py-2 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition" data-candidate="${candidateId}">
+                                            <i class="fas fa-heart mr-2"></i> Donate
+                                        </button>
+                                        <button class="volunteer-btn flex-1 py-2 border-2 border-red-600 text-red-600 font-semibold rounded-lg hover:bg-red-50 transition" data-candidate="${candidateId}">
+                                            <i class="fas fa-hands-helping mr-2"></i> Volunteer
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-2">
+                                <div class="mb-8">
+                                    <h4 class="heading-font text-xl text-gray-900 mb-4">Biography</h4>
+                                    <p class="text-gray-600">${candidate.bio}</p>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                                    <div>
+                                        <h4 class="heading-font text-xl text-gray-900 mb-4">Experience</h4>
+                                        <ul class="space-y-3">
+                                            ${candidate.experience.map(exp => `
+                                                <li class="flex items-start">
+                                                    <i class="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
+                                                    <span class="text-gray-600">${exp}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="heading-font text-xl text-gray-900 mb-4">Key Achievements</h4>
+                                        <ul class="space-y-3">
+                                            ${candidate.achievements.map(ach => `
+                                                <li class="flex items-start">
+                                                    <i class="fas fa-star text-yellow-500 mr-3 mt-1"></i>
+                                                    <span class="text-gray-600">${ach}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="heading-font text-xl text-gray-900 mb-4">Priority Issues</h4>
+                                    <div class="flex flex-wrap gap-3">
+                                        ${candidate.priorities.map(priority => `
+                                            <span class="px-4 py-2 bg-red-100 text-red-700 rounded-full font-semibold">
+                                                ${priority}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    candidateModal.style.display = 'flex';
+                }
+            });
+        });
+        
+        closeCandidateModal.addEventListener('click', () => {
+            candidateModal.style.display = 'none';
+        });
+        
+        // Compare Candidates Modal
+        const compareModal = document.getElementById('compareModal');
+        const closeCompareModal = document.getElementById('closeCompareModal');
+        const compareCandidatesBtn = document.getElementById('compareCandidates');
+        const compareCheckboxes = document.querySelectorAll('.compare-checkbox');
+        const showComparisonBtn = document.getElementById('showComparison');
+        
+        let selectedCandidates = new Set();
+        
+        compareCandidatesBtn.addEventListener('click', () => {
+            compareModal.style.display = 'flex';
+        });
+        
+        closeCompareModal.addEventListener('click', () => {
+            compareModal.style.display = 'none';
+            selectedCandidates.clear();
+            compareCheckboxes.forEach(cb => {
+                cb.classList.remove('checked');
+                cb.innerHTML = '';
+            });
+            showComparisonBtn.disabled = true;
+        });
+        
+        compareCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('click', () => {
+                const candidateId = checkbox.dataset.candidate;
+                
+                if (checkbox.classList.contains('checked')) {
+                    checkbox.classList.remove('checked');
+                    checkbox.innerHTML = '';
+                    selectedCandidates.delete(candidateId);
+                } else if (selectedCandidates.size < 3) {
+                    checkbox.classList.add('checked');
+                    checkbox.innerHTML = '<i class="fas fa-check"></i>';
+                    selectedCandidates.add(candidateId);
+                }
+                
+                showComparisonBtn.disabled = selectedCandidates.size === 0;
+            });
+        });
+        
+        showComparisonBtn.addEventListener('click', () => {
+            // In a real implementation, this would show a detailed comparison
+            alert(`Comparing candidates: ${Array.from(selectedCandidates).map(id => candidates[id].name).join(', ')}`);
+        });
+        
+        // Find My Candidate
+        const findMyCandidateBtn = document.getElementById('findMyCandidate');
+        findMyCandidateBtn.addEventListener('click', () => {
+            alert('In a real implementation, this would use geolocation or address input to find the relevant candidate for the user\'s location.');
+        });
+        
+        // Download Candidate List
+        const downloadCandidateListBtn = document.getElementById('downloadCandidateList');
+        downloadCandidateListBtn.addEventListener('click', () => {
+            downloadCandidateListBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Downloading...';
+            setTimeout(() => {
+                alert('Candidate list downloaded successfully!');
+                downloadCandidateListBtn.innerHTML = '<i class="fas fa-download mr-2"></i> Candidate List';
+            }, 1500);
+        });
+        
+        // Load More Candidates
+        const loadMoreCandidatesBtn = document.getElementById('loadMoreCandidates');
+        loadMoreCandidatesBtn.addEventListener('click', () => {
+            loadMoreCandidatesBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Loading...';
+            setTimeout(() => {
+                alert('More candidates loaded! In a real implementation, this would fetch additional candidate data.');
+                loadMoreCandidatesBtn.innerHTML = '<i class="fas fa-redo mr-2"></i> Load More Candidates';
+            }, 1500);
+        });
+        
+        // Donate and Volunteer Buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('donate-btn') || e.target.closest('.donate-btn')) {
+                const candidateId = e.target.dataset.candidate || e.target.closest('.donate-btn').dataset.candidate;
+                alert(`Thank you for wanting to donate to ${candidates[candidateId].name}'s campaign! In a real implementation, this would open a donation form.`);
+            }
+            
+            if (e.target.classList.contains('volunteer-btn') || e.target.closest('.volunteer-btn')) {
+                const candidateId = e.target.dataset.candidate || e.target.closest('.volunteer-btn').dataset.candidate;
+                alert(`Thank you for wanting to volunteer for ${candidates[candidateId].name}'s campaign! In a real implementation, this would open a volunteer sign-up form.`);
+            }
+        });
+        
+        // Scroll to Top
+        const scrollToTop = document.getElementById('scrollToTop');
+        if (scrollToTop) {
+            scrollToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    scrollToTop.style.opacity = '1';
+                    scrollToTop.style.transform = 'translateY(0)';
+                } else {
+                    scrollToTop.style.opacity = '0';
+                    scrollToTop.style.transform = 'translateY(20px)';
+                }
+            });
+            
+            scrollToTop.style.opacity = '0';
+            scrollToTop.style.transform = 'translateY(20px)';
+            scrollToTop.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        }
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === candidateModal) candidateModal.style.display = 'none';
+            if (e.target === compareModal) compareModal.style.display = 'none';
+        });
+        
+        // Set active navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.href.includes('candidates.html')) {
+                link.classList.add('nav-active');
+            }
+        });
+        
+        // Initialize candidate cards with fade-in animation
+        candidateCards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.animation = `fadeIn 0.5s ease ${index * 0.1}s forwards`;
+        });
+        
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
